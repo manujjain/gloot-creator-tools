@@ -31,7 +31,7 @@ Creator email threads, drafts, logs, data files (creator list, orders, stories, 
 - **Linked steps:** after a run, tools update the creator list, rebuild the local app page and deploy the stories site. Missing pieces make those steps fail.
 
 ## How to use it
-1. **Set up your own Claude Code project first** (follow the setup guide shared with the team).
+1. **Set up your own Claude Code project first** with [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md). Part 5 of the guide explains the full workflow and which folder does what.
 2. **Pick one part you need** and point Claude at that folder, e.g.:
    > Look at `tools/order_status/` in this repo. Rebuild the order tracking for my setup: my own Saral login and folders, same safety rules. Test on 3 orders first, as a dry run.
 3. **Reuse the fixes, not the whole thing.** The code carries fixes for real problems (Saral quirks, safe read-only access, runs that don't stop on one bad order). Copy what's proven.
@@ -46,4 +46,4 @@ Creator email threads, drafts, logs, data files (creator list, orders, stories, 
 ## Requirements (for the parts you rebuild)
 Python 3.10+, Playwright (with Chromium), Google Chrome. Story/post check also needs ffmpeg; the ideas site deploy needs Node + Wrangler (Cloudflare).
 
-See [NOTES.md](NOTES.md) for naming notes.
+See [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) for setup and the full workflow, and [NOTES.md](NOTES.md) for naming notes.
