@@ -692,8 +692,8 @@ def order_from_track_url(url: str) -> str:
 
 def fast_route(r: dict) -> str:
     """Fast mode routing of one row: 'bobgo' (read Bob Go), 'saral' (full check) or 'keep' (status left as is).
-    The user 18 Nov: "only takes tracking links from the main sheet ... for the ones which we have no tracking link,
-    it updates the same status that we already have" - except To Be Fulfilled / new rows, which always go to Saral
+    18 Nov: status comes only from the saved tracking links; rows with no tracking link keep their current status
+    - except To Be Fulfilled / new rows, which always go to Saral
     (to pick up a newly shipped order and its tracking link). Delivered rows keep the old Saral path."""
     st = r.get("status", "")
     if st in SARAL_ALWAYS or st == "Delivered":

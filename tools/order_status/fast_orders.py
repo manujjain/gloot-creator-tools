@@ -1,5 +1,5 @@
-"""FAST ORDER CHECK (the user 24 Nov 2026: "make it faster like we did for other things; collect new onboarded order
-details and tracking links"). READ-ONLY on Saral, writes the LOCAL order tab only (data/sheet1_tab.csv, through
+"""FAST ORDER CHECK (24 Nov 2026): a faster run that also collects new onboarded
+orders and their tracking links. READ-ONLY on Saral, writes the LOCAL order tab only (data/sheet1_tab.csv, through
 check_orders' local sheet class). No board page, no profile pages, no clicks.
 
  1. Saral inbox opened once (learn_guard: network lock + click guard), auth taken from the page's own request.

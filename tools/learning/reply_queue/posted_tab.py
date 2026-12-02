@@ -366,8 +366,8 @@ def _kid_attr(r, cid):
 
 
 def order_html(r):
-    """'Order' line of follow-up / reply cards: the REAL status from the order sheet copy (the user 16 Nov: "on what basis
-    did it show Delivered?"). Anything that isn't Delivered is amber: a reply must not assume she has the products."""
+    """'Order' line of follow-up / reply cards: the REAL status from the order sheet copy (16 Nov: a card once showed
+    Delivered without proof). Anything that isn't Delivered is amber: a reply must not assume she has the products."""
     od = _orders()
     _, o = _find(r)
     prods = (o or {}).get("products") or r.get("products") or ""

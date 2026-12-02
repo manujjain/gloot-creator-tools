@@ -1,5 +1,5 @@
-"""Local copies of the tracker tabs (the user 16 Nov: "all trackers should write locally only, only publisher will write
-to sheet that too when instructed"; knowledge/rules/data-ownership.md).
+"""Local copies of the tracker tabs (16 Nov: all trackers write locally only; only the publisher
+writes the sheet, and only when instructed; knowledge/rules/data-ownership.md).
 
 A tracker tab that lines up with Sheet1 BY ROW NUMBER (e.g. "Creator posts") lives in data/<name>.csv:
   - column 1 "creator_id": the Creator ID of that Sheet1 row (from data/orders.csv sheet_row -> creator_id; never by

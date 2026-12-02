@@ -5,8 +5,8 @@ product_line / openers, so the local app can show the picker. Nothing else in th
 
   python publish.py C123 her@email ...      (or --all)
 
-This script NEVER writes the online sheet (the user 16 Nov: "the agent responsible for pushing to the server should be
-one"): the only sheet writer is tools/registry/publish_sheet.py, which copies data/personalization.csv (written by
+This script NEVER writes the online sheet (16 Nov: only one tool may push to the
+sheet): the only sheet writer is tools/registry/publish_sheet.py, which copies data/personalization.csv (written by
 save_csv.py) to the Personalization tab. Never sends anything.
 """
 import json
