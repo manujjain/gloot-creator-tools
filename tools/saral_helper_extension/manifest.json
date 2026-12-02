@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Gloot Saral helper",
+  "version": "1.0.0",
+  "description": "Catches the discount code and magic link when the user generates them on a Saral profile, and fills them into the Reply Queue card.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://app.getsaral.com/*", "http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://app.getsaral.com/*"],
+      "js": ["saral_hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://app.getsaral.com/*", "http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+      "js": ["panel.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

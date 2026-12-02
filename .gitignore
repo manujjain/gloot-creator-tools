@@ -1,0 +1,55 @@
+# Gloot influence OS - private GitHub backup (the user 15 Nov 2026). Rules: tools/registry/BUILD_PLAN.md Phase 1.
+
+# --- Logins and keys: NEVER upload ---
+tools/order_status/service_account.json
+tools/order_status/drive_token.json
+tools/order_status/drive_client_secret.json
+tools/order_status/saral_session.json
+tools/order_status/ig_session.json
+*session*.json
+*token*.json
+*secret*
+*credential*
+*.pem
+.env
+.env.*
+**/cookies*
+
+# --- Media: already in Google Drive, or downloadable again ---
+reports/story_proof/
+# story reviewer frames/grids/sheets (local review aid; may hold rejected media: never uploaded anywhere)
+tools/order_status/review_ready/
+tools/learning/output/ig/
+knowledge/reference/**/*.mp4
+knowledge/reference/**/*.jpg
+knowledge/reference/**/*.jpeg
+knowledge/reference/**/*.png
+knowledge/reference/**/*.webm
+*.mp4
+*.mov
+*.webm
+
+# --- Websites' built media (already on Cloudflare) ---
+site/public/**/*.mp4
+site-test/public/**/*.mp4
+stories-site/**/*.mp4
+stories-site/**/*.jpg
+stories-site/**/*.png
+
+# --- Build junk ---
+.wrangler/
+**/.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+*.tmp
+*.lock
+tools/registry/registry.lock
+tools/learning/reply_queue/local_app/queue/_sent_*.txt
+tools/registry/.auto_backup_last
+tools/registry/.auto_backup.lock
+tools/registry/auto_backup.log
+
+# Sathi login + raw output: never upload
+tools/sathi/sathi_session.json
+tools/sathi/output/

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Gloot Saral Fill",
+  "version": "1.2.0",
+  "description": "Fill button in the Reply Queue app: opens her Saral thread, clicks Reply and puts the draft in the reply box (replaces its text, Undo). Never clicks Send.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://app.getsaral.com/*", "http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://app.getsaral.com/*"],
+      "js": ["fill_hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://app.getsaral.com/*", "http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+      "js": ["fill.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
