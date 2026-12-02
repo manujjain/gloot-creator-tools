@@ -31,10 +31,10 @@ Creator email threads, drafts, logs, data files (creator list, orders, stories, 
 - **Linked steps:** after a run, tools update the creator list, rebuild the local app page and deploy the stories site. Missing pieces make those steps fail.
 
 ## How to use it
-1. **Set up your own Claude Code project first** with [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md). Part 5 of the guide explains the full workflow and which folder does what.
-2. **Pick one part you need** and point Claude at that folder, e.g.:
-   > Look at `tools/order_status/` in this repo. Rebuild the order tracking for my setup: my own Saral login and folders, same safety rules. Test on 3 orders first, as a dry run.
-3. **Reuse the fixes, not the whole thing.** The code carries fixes for real problems (Saral quirks, safe read-only access, runs that don't stop on one bad order). Copy what's proven.
+1. **Read [docs/WORKFLOW.md](docs/WORKFLOW.md)** to see how the parts connect (local app → inbox check → draft worker → drafting agent → daily data checks) and which folder does what.
+2. **Learn from one part at a time.** Point Claude at a folder and ask it to explain how it works, e.g.:
+   > Explain how `tools/learning/read_fast.py` and `learn_guard.py` keep the Saral reader read-only.
+3. **Borrow proven pieces** (guardrails, edge-case fixes, safety rules) into your own setup. Don't run the code as-is, and don't ask Claude to rebuild the whole repo.
 
 ## Safety rules to keep
 - Saral is **read-only** for automated tools unless a tool is explicitly built to write (and then only after a dry run and a human "yes").
@@ -43,7 +43,7 @@ Creator email threads, drafts, logs, data files (creator list, orders, stories, 
 - Never promise anything (commission, products, dates) that isn't in the programme facts.
 - The online sheet is written only by the publisher, only when explicitly asked.
 
-## Requirements (for the parts you rebuild)
+## Requirements (of the original setup)
 Python 3.10+, Playwright (with Chromium), Google Chrome. Story/post check also needs ffmpeg; the ideas site deploy needs Node + Wrangler (Cloudflare).
 
-See [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) for setup and the full workflow, and [NOTES.md](NOTES.md) for naming notes.
+See [docs/WORKFLOW.md](docs/WORKFLOW.md) for the full workflow and [NOTES.md](NOTES.md) for naming notes.
